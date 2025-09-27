@@ -1,0 +1,20 @@
+<div class="todo-app">
+  <h2>My Tiny Todo</h2>
+
+  <form (submit)="add(); $event.preventDefault()">
+    <input [(ngModel)]="newTitle" name="title" placeholder="Add a todo" />
+    <button type="submit">Add</button>
+  </form>
+
+  <ul>
+    @for (todo of todos; track $index) {
+        <li>
+      <input type="checkbox" [checked]="todo.completed" (change)="toggle(todo)" />
+      <span [style.text-decoration]="todo.completed ? 'line-through' : 'none'">
+        {{ todo.title }}
+      </span>
+      <button (click)="deleteTodo(todo.id)">Delete</button>
+    </li>
+    }
+  </ul>
+</div>
